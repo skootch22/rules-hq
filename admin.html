@@ -314,8 +314,10 @@
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
     }
-    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
-    .form-group { display: flex; flex-direction: column; gap: .35rem; }
+    .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: minmax(0, 1fr); } }
+    .form-grid > * { min-width: 0; box-sizing: border-box; }
+    .form-group { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
     .form-group.full { grid-column: 1 / -1; }
 
     .form-group label {
@@ -348,7 +350,22 @@
       font-size: .92rem;
       transition: border-color .2s;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
+    /* iOS Safari gives date inputs an intrinsic width that overflows the card */
+    .form-group input[type=date],
+    .form-group input[type=datetime-local],
+    .form-group input[type=time] {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      min-height: 2.6rem;
+      text-align: left;
+    }
+    .form-group input[type=date]::-webkit-date-and-time-value { text-align: left; }
+    #form-panel { overflow-x: hidden; min-width: 0; }
+    .main-wrap { min-width: 0; }
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus { outline: none; border-color: var(--primary); }
@@ -604,7 +621,7 @@
               <option value="17U">17U</option>
               <option value="18U">18U</option>
             </select>
-            <input type="url" id="ai-rules-url" placeholder="https://tournament.com/rules" style="flex:1; font-size:.82rem;" />
+            <input type="url" id="ai-rules-url" placeholder="https://tournament.com/rules" style="flex:1 1 140px; min-width:0; font-size:.82rem;" />
             <button type="button" id="btn-analyze" class="btn-secondary" style="white-space:nowrap; font-size:.78rem; padding:.45rem .9rem;">Analyze</button>
           </div>
           <div id="ai-status" style="font-size:.73rem; margin-top:.45rem; display:none;"></div>
