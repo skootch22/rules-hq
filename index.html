@@ -673,7 +673,7 @@
       <div class="s-value" id="r-timelimit" style="font-size:1.1rem; padding-top:.15rem;">—</div>
     </div>
     <div class="stat-cell">
-      <span class="s-label">Balks</span>
+      <span class="s-label" id="r-balks-label">Balks</span>
       <div class="s-value" id="r-balks" style="font-size:1.1rem; padding-top:.15rem;">—</div>
     </div>
   </div>
@@ -921,6 +921,29 @@ const THEMES = {
     primaryText:     "#0a0c0f",
     titleBarText:    "#0a0c0f",
   },
+  "green-gold": {
+    primary:         "#fbbf24",
+    primary2:        "#d99a0b",
+    navy:            "#07140c",
+    navy2:           "#0d2415",
+    cardBg:          "#0c1d12",
+    border:          "#1f4a2c",
+    gold:            "#fcd34d",
+    headerGradient:  "linear-gradient(135deg, #07140c 0%, #0b2a16 60%, #11401f 100%)",
+    primaryText:     "#07140c",
+    titleBarText:    "#07140c",
+  },
+  "red-white-blue": {
+    primary:         "#f43f4f",
+    primary2:        "#d42a3a",
+    navy:            "#0a1a45",
+    navy2:           "#102260",
+    cardBg:          "#0e1d52",
+    border:          "#2a3f8f",
+    gold:            "#ffffff",
+    headerGradient:  "linear-gradient(135deg, #0a1a45 0%, #12286b 60%, #1a3a8f 100%)",
+    primaryText:     "#ffffff",
+  },
   "black-white": {
     primary:         "#ffffff",
     primary2:        "#d4d4d4",
@@ -967,6 +990,42 @@ function applyTheme() {
   if (t.muted) r.style.setProperty('--muted', t.muted);
 }
 applyTheme();
+
+// ── SPORT ─────────────────────────────────────────────────────
+// Set SPORT in config.js ("baseball" or "softball"). Baseball is the default.
+const SPORTS = {
+  baseball: {
+    label: 'Baseball',
+    balksLabel: 'Balks',
+    placeholders: {}
+  },
+  softball: {
+    label: 'Softball',
+    balksLabel: 'Illegal Pitch',
+    placeholders: {
+      'f-pitching-limits': 'e.g. 8 innings per day, 3 per game. Rest rules if any.',
+      'f-extra-innings':   'e.g. Runner on second to start each extra inning',
+      'f-stealing-rules':  'e.g. Runners may leave the base on release of the pitch',
+      'f-bat-restrictions':'e.g.\n- USA Softball or USSSA stamp required\n- Composite bats allowed'
+    }
+  }
+};
+function currentSport() {
+  return SPORTS[CONFIG.SPORT] ? CONFIG.SPORT : 'baseball';
+}
+function applySport() {
+  const s = SPORTS[currentSport()];
+  Object.entries(s.placeholders).forEach(([id, text]) => {
+    const el = document.getElementById(id);
+    if (el) el.placeholder = text;
+  });
+  const balks = document.getElementById('f-balks');
+  const balksLabel = balks && balks.parentElement.querySelector('label');
+  if (balksLabel) balksLabel.textContent = s.balksLabel;
+  const rb = document.getElementById('r-balks-label');
+  if (rb) rb.textContent = s.balksLabel;
+}
+applySport();
 
 // ── META ──────────────────────────────────────────────────────
 (function applyMeta() {
